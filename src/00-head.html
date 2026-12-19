@@ -39,7 +39,7 @@ label{font-size:14px;font-weight:600;color:var(--mute);display:block;margin:10px
 <header class="top">
   <a class="brand" href="#home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 17l7 7" stroke="#d6127e" stroke-width="3.5" stroke-linecap="round"/><path d="M6 12c2-3 5-4 9-2" stroke="#a8551b" stroke-width="1.6" fill="none"/></svg><span>OSINT Field Academy</span></a>
   <nav class="nav" aria-label="Sections">
-    <a href="#home" data-r="home">Overview</a><a href="#path" data-r="path">Training path</a><a href="#tools" data-r="tools">Toolkit</a><a href="#cases" data-r="cases">Case files</a><a href="#tracks" data-r="tracks">Specialise</a><a href="#notes" data-r="notes">Notebook</a>
+    <a href="#home" data-r="home">Overview</a><a href="#path" data-r="path">Course</a><a href="#tools" data-r="tools">Toolkit</a><a href="#cases" data-r="cases">Case files</a><a href="#tracks" data-r="tracks">Fields</a><a href="#notes" data-r="notes">Notebook</a>
   </nav>
   <div class="rank" id="rank"></div><div class="xpbar" aria-hidden="true"><i id="xpb"></i></div>
 </header>
@@ -56,6 +56,15 @@ label{font-size:14px;font-weight:600;color:var(--mute);display:block;margin:10px
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:18px}.card h3{margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:15px}
 a.card{text-decoration:none;color:var(--ink);display:block}a.card:hover{border-color:var(--mag)}
 .note{border-left:4px solid var(--brown);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px}
+.dayband{padding-bottom:0}
+.whyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.why svg{width:48px;height:48px;display:block;margin-bottom:10px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.why .wf{fill:var(--mag);stroke:var(--mag)}.why .wt{stroke:var(--bg);stroke-width:2.6}.why .wd{fill:var(--ink)}
+.why .wm{stroke:var(--mag);stroke-width:3.2}
+.why h3{font-size:20px}.why p{font-size:16px}
+.whyf{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--mag);background:var(--soft);border-radius:0 8px 8px 0}
+@keyframes whyin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes whybob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:no-preference){.why{animation:whyin .5s calc(var(--i)*.15s) ease both}.why svg{animation:whybob 3s calc(var(--i)*.4s) ease-in-out infinite}}
 </style>
 <main>
 <section class="view" id="v-home">
@@ -63,12 +72,13 @@ a.card{text-decoration:none;color:var(--ink);display:block}a.card:hover{border-c
     <div class="fig" id="mapfig"><svg id="map" role="img" aria-label="Survey map of your training route across five levels"></svg></div>
     <div class="legend">
       <h1>Learn OSINT by working cases, not reading about them</h1>
-      <p>Five levels and 42 short lessons, each with animated theory, an example, its own workbook and a drill. 25 built-in tools plus a catalogue of over 200 outside tools, 30 case files, 20 of them rebuilt from real investigations, eight specialist fields and a final assessment.</p>
+      <p>OSINT means finding answers in information that is open to everyone: photos, websites and public records. Start from zero with 42 short lessons, 25 built-in tools and 30 practice cases.</p>
       <div class="stats"><div><b id="s-mod">0/42</b><span>lessons done</span></div><div><b id="s-case">0/10</b><span>cases closed</span></div><div><b id="s-xp">0</b><span>XP</span></div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn p" id="cont" href="#path">Start level 1</a><a class="btn" href="#cases">Open a case</a></div>
       <div class="key"><span><i></i>route travelled</span><span><i class="d"></i>ahead</span></div>
     </div>
   </div>
+  <div class="band dayband"><div class="wrap"><section id="day"></section></div></div>
   <div class="band"><div class="wrap">
     <h2>Your route</h2>
     <p class="hl">Follow it top to bottom. Tap a step to see what is inside.</p>

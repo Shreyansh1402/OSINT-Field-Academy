@@ -4,12 +4,12 @@ function renderHome(){const n=MODS.filter(m=>S.mods[m.id]).length;
  const lv=LEVELS.map(l=>l.mods.filter(m=>S.mods[m.id]).length);const cc=casesClosed(),tc=Object.keys(S.tracks||{}).length;
  const st=[...LEVELS.map((l,i)=>({t:l.n.replace(' · ',': ')+' · '+l.t,d:lv[i],n:l.mods.length,u:'lessons',body:l.mods.map(m=>`<a class="btn st" href="#mod-${m.id}">${S.mods[m.id]?'✓ ':''}${esc(m.t)}</a>`).join('')})),
   {t:'Case files',d:cc,n:CASES.length,u:'cases closed',body:CASES.map(c=>`<a class="btn st" href="#case-${c.id}">${Object.keys((S.cz||{})[c.id]||{}).length===c.qs.length?'✓ ':''}${esc(c.t)}</a>`).join('')},
-  {t:'Specialise in your field',d:tc,n:TRACKS.length,u:'fields checked',body:TRACKS.map(k=>`<a class="btn st" href="#track-${k.id}">${(S.tracks||{})[k.id]?'✓ ':''}${esc(k.t)}</a>`).join('')},
+  {t:'Fields: apply it to your line of work',d:tc,n:TRACKS.length,u:'fields checked',body:TRACKS.map(k=>`<a class="btn st" href="#track-${k.id}">${(S.tracks||{})[k.id]?'✓ ':''}${esc(k.t)}</a>`).join('')},
   {t:'Final assessment',d:(S.exam||{}).pass?1:0,n:1,u:'passed',body:`<a class="btn st" href="#exam">Take the assessment (${EXAM.length} questions)</a>`}];
  const cur=st.findIndex(x=>x.d<x.n);
  $('#flow').innerHTML=st.map((x,i)=>`<details class="fl ${x.d>=x.n?'done':i===cur?'cur':''}" ${i===cur?'open':''} style="animation-delay:${i*60}ms"><summary><i>${x.d>=x.n?'✓':i+1}</i><span><b>${esc(x.t)}</b><small>${x.d}/${x.n} ${x.u}${i===cur?' · you are here':''}</small><span class="meter"><i style="width:${x.d/x.n*100}%"></i></span></span></summary><div class="tags">${x.body}</div></details>`).join('');
  countUp($('#s-mod'),n,'/'+MODS.length);countUp($('#s-case'),casesClosed(),'/'+CASES.length);countUp($('#s-xp'),xp(),'');
- drawMap()}
+ drawMap();renderDay()}
 
 function renderPath(id){const m=MODS.find(x=>x.id===id)||MODS.find(x=>!S.mods[x.id])||MODS[0];
  $('#pathside').innerHTML=`<label class="jl" for="pj">Lesson</label><select class="jump" id="pj">${LEVELS.map(l=>`<optgroup label="${l.n} · ${l.t}">${l.mods.map(x=>`<option value="mod-${x.id}" ${x.id===m.id?'selected':''}>${S.mods[x.id]?'✓ ':''}${esc(x.t)}</option>`).join('')}</optgroup>`).join('')}<option value="exam">Final assessment</option></select>`+LEVELS.map(l=>`<h4>${l.n} · ${l.t}</h4>`+l.mods.map(x=>`<a href="#mod-${x.id}" class="${x.id===m.id?'on':''}"><span>${x.t}</span><span class="ck">${S.mods[x.id]?'✓':''}</span></a>`).join('')).join('')+`<h4>Finish</h4><a href="#exam"><span>Final assessment</span><span class="ck">${(S.exam||{}).pass?'✓':''}</span></a>`;

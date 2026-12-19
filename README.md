@@ -4,10 +4,10 @@ A hands-on course for learning open-source intelligence (OSINT), from first sear
 
 ## What is inside
 
-- **Training path** – 5 levels, 42 short lessons. Each lesson has animated theory in four cards, a worked example, its own three-part workbook and a drill.
+- **Course** – 5 levels, 42 short lessons. Each lesson has animated theory in four cards, a worked example, its own three-part workbook and a drill.
 - **Toolkit** – 25 tools that work in the page (search operator builder, photo data reader, sun and shadow clock, email header reader, link chart and more) and a catalogue of 211 outside tools. Every tool says what it does, when to use it, why, and how in steps.
 - **Case files** – 30 practice investigations with graded questions and a model report: 10 core cases, and 20 rebuilt from real, documented investigations (photo location data, deleted posts, cloned news sites, shell companies, ship and flight tracking and more).
-- **Specialise** – 8 tracks for different fields (geopolitics, political consulting, healthcare and others).
+- **Fields** – 8 tracks for different fields (geopolitics, political consulting, healthcare and others).
 - **Case notebook** – 17 client briefs (supplier check, phishing email, brand impersonation, leaked memo, charity appeal and others), an approach with hints for each step, and a report that fills itself in.
 - **Final assessment** – 20 questions.
 
