@@ -4,6 +4,6 @@ function route(){let h=(location.hash||'#home').slice(1);if(h==='field'||h.start
  if(sub&&v==='tools'&&T[sub]&&T[sub].go){v=T[sub].go==='field'?'tools':T[sub].go;sub=''}
  if(!['home','path','tools','cases','notes','tracks','exam','work'].includes(v))v='home';
  $$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||((v==='exam'||v==='work')&&a.dataset.r==='path')));
- ({home:renderHome,path:renderPath,tools:renderTools,cases:renderCases,notes:renderNotes,tracks:renderTracks,exam:renderExam,work:renderWork})[v](sub);if(v!=='tools'&&v!=='work')curTask=null;
+ ({home:renderHome,path:renderPath,tools:renderTools,cases:renderCases,notes:renderNotes,tracks:renderTracks,exam:renderExam,work:renderWork})[v](sub);if(v!=='tools'&&v!=='work')curTask=null;if(v!=='tools')backCase=null;
  updHeader();window.scrollTo(0,0);reveal();const lg=$('.brand svg');if(lg){lg.classList.remove('scan');void lg.getBoundingClientRect();lg.classList.add('scan')}}
 addEventListener('hashchange',route);route();

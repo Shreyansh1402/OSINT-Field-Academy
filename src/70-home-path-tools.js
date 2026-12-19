@@ -68,6 +68,7 @@ function renderTools(id){const t=TOOLS.find(x=>x.id===id);const gs=[...new Set(T
  if(pendingClue){if(pendingClue[0]===t.id&&PRE[t.id])PRE[t.id](pendingClue[1]);pendingClue=null}
  if(curTask){const W=WB[curTask.mod],p=W&&W.p[curTask.part];if(p&&p.tool===t.id){$('#toolmain').insertAdjacentHTML('afterbegin',`<div class="taskb"><div class="lvl">Your task · ${esc(W.t)} · part ${curTask.part+1} of ${W.p.length}</div><p><b>${esc(p.t)}.</b> ${esc(p.d)}</p><a class="btn st" href="#work-${curTask.mod}">← Back to the workbook</a></div>`);
    if(p.ex){TEX[t.id]();$('#tx-r').hidden=false}if(p.pre){const ks=Object.keys(p.pre);ks.forEach(k=>{const e=$('#'+k);if(e)e.value=p.pre[k]});ks.forEach(k=>{const e=$('#'+k);if(e){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}})}if(p.click){const bt=$(p.click[0]==='['?'#toolmain '+p.click:'#'+p.click);if(bt)bt.click()}}else curTask=null}
+ if(backCase&&!curTask){const bc=CASES.find(x=>x.id===backCase);if(bc)$('#toolmain').insertAdjacentHTML('afterbegin',`<div class="taskb"><div class="lvl">Case file · ${esc(bc.t)}</div><p>Use this tool on the evidence, then go back and type your answer.</p><a class="btn st" href="#case-${bc.id}">← Back to the case</a></div>`)}
  const ta=$('#toolside a.on');if(ta&&innerWidth>860)ta.scrollIntoView({block:'nearest'});
  if(t.id==='ip'&&pendingIP){$('#ip-i').value=pendingIP;$('#ip-i').dispatchEvent(new Event('input'));pendingIP=''}
  if(t.id==='headers'&&pendingH){$('#hd-i').value=PHISH_HEADERS;$('#hd-go').click();pendingH=false}}
