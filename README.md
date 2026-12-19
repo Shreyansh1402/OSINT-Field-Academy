@@ -31,6 +31,6 @@ This rewrites `index.html` and, if Node.js is installed, checks the script for s
 
 ## Notes
 
-- All names, accounts, addresses and data in the lessons and cases are invented for practice. Example domains use `.example`. The 20 real-world cases each describe the real investigation they are modelled on, and use invented data for the exercise itself.
+- All names, accounts, addresses and data in the lessons and cases are invented for practice. Example domains use `.example`. The 20 real-world cases each name the real investigation they are modelled on and link to a published account of it. The exercise itself uses invented data.
 - Links to outside tools were not all tested; some may have moved.
 - Use these skills lawfully and only on information that is public. Level 1 includes a lesson on law, ethics and when to stop.
